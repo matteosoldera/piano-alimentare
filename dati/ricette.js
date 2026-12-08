@@ -1,19 +1,21 @@
 // Ricette a schema. Ogni "posto" (slot) accetta gli ingredienti delle famiglie indicate (f),
 // eventualmente solo quelli elencati in ok. def è l'ingrediente di partenza, g i suoi grammi.
 // r = regola di sostituzione: peso (stesso peso), proteine, carbo, kcal (stessa quantità di quel valore).
-// sc = cosa si ridimensiona per avvicinarsi all'obiettivo: prot o carbo; senza sc la dose resta fissa.
+// sc = la parte regolabile per avvicinarsi all'obiettivo: prot, carbo o grassi; senza sc la dose resta fissa.
 // Nei passaggi: {slot} = ingrediente con articolo; {slot.prep}, {slot.note}, {slot.padella|forno|lessare|piastra}
 // prendono il testo dalla scheda dell'ingrediente. Un passaggio con un testo mancante viene saltato;
 // un ingrediente che non ha un metodo di cottura richiesto non viene proposto per quel posto.
 // Anche il nome n può contenere {slot}: diventa il nome breve dell'ingrediente scelto.
-// pasti: cena, pranzo (pranzo del weekend). stag: tutte, inverno, estate. diff: 1 facile, 2 media, 3 impegnativa.
+// pasti: cena, pranzo (pranzo cucinato al momento), prep (pranzo dei giorni di lavoro, preparato per la settimana:
+// solo piatti che stanno bene in frigo e congelatore e si scaldano al microonde; le dosi sono per una vaschetta).
+// stag: tutte, inverno, estate. diff: 1 facile, 2 media, 3 impegnativa.
 // base: minuti di lavoro fissi; al tempo si aggiungono preparazioni e la cottura più lunga. rara: al massimo una volta a settimana.
 
-const OLIO = (g) => ({ id: 'olio', f: ['grassi'], ok: ['olio'], def: 'olio', g: g, r: 'kcal' });
+const OLIO = (g) => ({ id: 'olio', f: ['grassi'], ok: ['olio'], def: 'olio', g: g, r: 'kcal', sc: 'grassi' });
 const PANE = (g, def) => ({ id: 'pane', f: ['pane'], def: def || 'pane', g: g, r: 'carbo', sc: 'carbo' });
 
 window.RICETTE = [
-  { id: 'pasta_verdure_ricotta', n: 'Pasta con {verdura} e {prot}', pasti: ['cena', 'pranzo'], stag: 'tutte', diff: 1, base: 5,
+  { id: 'pasta_verdure_ricotta', n: 'Pasta con {verdura} e {prot}', pasti: ['cena', 'pranzo', 'prep'], stag: 'tutte', diff: 1, base: 5,
     slot: [
       { id: 'pasta', f: ['pasta'], def: 'pasta', g: 80, r: 'carbo', sc: 'carbo' },
       { id: 'verdura', f: ['verdura'], def: 'zucchine', g: 200, r: 'peso' },
@@ -126,7 +128,7 @@ window.RICETTE = [
       "Condisci con l'olio, sale e limone e servi con {pane}."
     ] },
 
-  { id: 'riso_saltato', n: '{cereale} saltato con {verdura} e uova', pasti: ['cena', 'pranzo'], stag: 'tutte', diff: 2, base: 5,
+  { id: 'riso_saltato', n: '{cereale} saltato con {verdura} e uova', pasti: ['cena', 'pranzo', 'prep'], stag: 'tutte', diff: 2, base: 5,
     slot: [
       { id: 'cereale', f: ['cereali'], def: 'riso_basmati', g: 80, r: 'carbo', sc: 'carbo' },
       { id: 'verdura', f: ['verdura'], def: 'misto_verdure_surg', g: 200, r: 'peso' },
@@ -154,7 +156,7 @@ window.RICETTE = [
       "Versa la vellutata nel piatto, aggiungi {prot}, i crostini e un filo d'olio a crudo."
     ] },
 
-  { id: 'pasta_ragu', n: 'Pasta con {sugo} e {verdura}', pasti: ['cena', 'pranzo'], stag: 'tutte', diff: 1, base: 5,
+  { id: 'pasta_ragu', n: 'Pasta con {sugo} e {verdura}', pasti: ['cena', 'pranzo', 'prep'], stag: 'tutte', diff: 1, base: 5,
     slot: [
       { id: 'pasta', f: ['pasta'], def: 'pasta', g: 80, r: 'carbo', sc: 'carbo' },
       { id: 'sugo', f: ['sugo'], def: 'ragu', g: 90, r: 'peso' },
@@ -268,7 +270,7 @@ window.RICETTE = [
       "Farcisci con {prot}, {insalata} e {grana} a scaglie, un filo d'olio e qualche goccia di limone."
     ] },
 
-  { id: 'pasta_tonno', n: 'Pasta con {prot} e {verdura}', pasti: ['cena', 'pranzo'], stag: 'tutte', diff: 1, base: 5,
+  { id: 'pasta_tonno', n: 'Pasta con {prot} e {verdura}', pasti: ['cena', 'pranzo', 'prep'], stag: 'tutte', diff: 1, base: 5,
     slot: [
       { id: 'pasta', f: ['pasta'], def: 'pasta', g: 80, r: 'carbo', sc: 'carbo' },
       { id: 'prot', f: ['pronta'], ok: ['tonno', 'salmone_aff'], def: 'tonno', g: 100, r: 'proteine', sc: 'prot' },
@@ -287,7 +289,7 @@ window.RICETTE = [
       'Scola e salta un minuto in padella con {verdura} e {prot}.'
     ] },
 
-  { id: 'farro_feta', n: '{cereale} con {verdura} e {prot}', pasti: ['cena', 'pranzo'], stag: 'estate', diff: 1, base: 3,
+  { id: 'farro_feta', n: '{cereale} con {verdura} e {prot}', pasti: ['cena', 'pranzo', 'prep'], stag: 'estate', diff: 1, base: 3,
     slot: [
       { id: 'cereale', f: ['cereali'], def: 'farro', g: 70, r: 'carbo', sc: 'carbo' },
       { id: 'verdura', f: ['verdura'], def: 'verdure_grigliate_surg', g: 200, r: 'peso' },
@@ -303,7 +305,7 @@ window.RICETTE = [
       "Unisci in una ciotola {cereale}, {verdura} e {prot} e condisci con l'olio. È buono anche a temperatura ambiente."
     ] },
 
-  { id: 'couscous_pollo', n: '{cereale} con {carne} e {verdura}', pasti: ['cena', 'pranzo'], stag: 'tutte', diff: 2, base: 5,
+  { id: 'couscous_pollo', n: '{cereale} con {carne} e {verdura}', pasti: ['cena', 'pranzo', 'prep'], stag: 'tutte', diff: 2, base: 5,
     slot: [
       { id: 'cereale', f: ['cereali'], def: 'couscous', g: 70, r: 'carbo', sc: 'carbo' },
       { id: 'carne', f: ['carne'], ok: ['pollo_petto', 'tacchino_fesa', 'lonza'], def: 'pollo_petto', g: 130, r: 'proteine', sc: 'prot' },
@@ -322,7 +324,7 @@ window.RICETTE = [
       'Unisci {cereale}, mescola e insaporisci con sale e un pizzico di curry o paprika.'
     ] },
 
-  { id: 'pollo_curry', n: '{carne} al curry con {cereale}', pasti: ['cena', 'pranzo'], stag: 'tutte', diff: 2, base: 5,
+  { id: 'pollo_curry', n: '{carne} al curry con {cereale}', pasti: ['cena', 'pranzo', 'prep'], stag: 'tutte', diff: 2, base: 5,
     slot: [
       { id: 'carne', f: ['carne'], ok: ['pollo_petto', 'tacchino_fesa', 'lonza'], def: 'pollo_petto', g: 150, r: 'proteine', sc: 'prot' },
       { id: 'cereale', f: ['cereali'], def: 'riso_basmati', g: 70, r: 'carbo', sc: 'carbo' },
@@ -433,7 +435,7 @@ window.RICETTE = [
       'Servi con {insalata}.'
     ] },
 
-  { id: 'insalata_riso', n: '{cereale} freddo con uova e tonno', pasti: ['cena', 'pranzo'], stag: 'estate', diff: 1, base: 5,
+  { id: 'insalata_riso', n: '{cereale} freddo con uova e tonno', pasti: ['cena', 'pranzo', 'prep'], stag: 'estate', diff: 1, base: 5,
     slot: [
       { id: 'cereale', f: ['cereali'], def: 'riso', g: 70, r: 'carbo', sc: 'carbo' },
       { id: 'uova', f: ['uova'], def: 'uova', g: 110, r: 'proteine', sc: 'prot' },
@@ -450,7 +452,7 @@ window.RICETTE = [
       "Lascia raffreddare e unisci tutto in una ciotola con l'olio e un pizzico di sale."
     ] },
 
-  { id: 'pasta_fagioli', n: 'Pasta e fagioli veloce', pasti: ['cena', 'pranzo'], stag: 'inverno', diff: 1, base: 20,
+  { id: 'pasta_fagioli', n: 'Pasta e fagioli veloce', pasti: ['cena', 'pranzo', 'prep'], stag: 'inverno', diff: 1, base: 20,
     slot: [
       { id: 'pasta', f: ['pasta'], ok: ['pasta', 'pasta_int'], def: 'pasta', g: 60, r: 'carbo', sc: 'carbo' },
       { id: 'legumi', f: ['legumi'], ok: ['fagioli', 'borlotti'], def: 'borlotti', g: 200, r: 'proteine', sc: 'prot' },
@@ -482,20 +484,84 @@ window.RICETTE = [
       "Mescola {salsa} con sale, pepe e un po' di limone per fare la salsa.",
       'Scalda {pane} in padella, 30 secondi per lato.',
       'Farcisci con {carne}, {insalata} e la salsa e arrotola.'
+    ] },
+
+  // ---- Solo da preparare per la settimana (dosi per una vaschetta)
+  { id: 'prep_ragu_carne', n: 'Pasta al ragù di {carne}', pasti: ['prep'], stag: 'tutte', diff: 1, base: 15,
+    slot: [
+      { id: 'pasta', f: ['pasta'], ok: ['pasta', 'pasta_int', 'pasta_legumi'], def: 'pasta', g: 80, r: 'carbo', sc: 'carbo' },
+      { id: 'carne', f: ['carne'], ok: ['manzo_macinato', 'tacchino_macinato'], def: 'tacchino_macinato', g: 120, r: 'proteine', sc: 'prot' },
+      { id: 'sugo', f: ['sugo'], ok: ['passata'], def: 'passata', g: 120, r: 'peso' },
+      { id: 'aroma', f: ['aromi'], ok: ['cipolla'], def: 'cipolla', g: 30, r: 'peso' },
+      { id: 'grana', f: ['formaggio'], def: 'grana', g: 10, r: 'peso' },
+      OLIO(8)
+    ],
+    passi: [
+      '{aroma.prep}',
+      'Scalda {olio} in una pentola larga con {aroma} per 3 minuti.',
+      'Aggiungi {carne}: {carne.padella}.',
+      'Unisci {sugo}, sala e cuoci 20 minuti a fuoco basso con il coperchio.',
+      'Intanto cuoci {pasta} {pasta.lessare}, ma toglila un minuto prima: finisce di cuocere quando la scaldi.',
+      'Scola, condisci con il ragù e lascia intiepidire.',
+      '{grana}: tienilo a parte e mettilo al momento, dopo averla scaldata.'
+    ] },
+
+  { id: 'prep_teglia', n: '{cereale} con {carne} e {verdura} al forno', pasti: ['prep'], stag: 'tutte', diff: 1, base: 10,
+    slot: [
+      { id: 'cereale', f: ['cereali'], def: 'riso_basmati', g: 70, r: 'carbo', sc: 'carbo' },
+      { id: 'carne', f: ['carne'], ok: ['pollo_petto', 'tacchino_fesa', 'lonza'], def: 'pollo_petto', g: 140, r: 'proteine', sc: 'prot' },
+      { id: 'verdura', f: ['verdura'], def: 'zucchine', g: 200, r: 'peso' },
+      OLIO(10)
+    ],
+    passi: [
+      'Accendi il forno a 200 °C.',
+      '{verdura.prep}',
+      '{carne.prep}',
+      'Metti in teglia {verdura} con metà dell’olio, sale e paprika e cuoci: {verdura.forno}.',
+      '{verdura.note}',
+      'Quando mancano 25 minuti alla fine aggiungi {carne} con il resto dell’olio: {carne.forno}.',
+      'Intanto cuoci {cereale} {cereale.lessare}.',
+      'Unisci tutto e lascia intiepidire.'
+    ] },
+
+  { id: 'prep_pasta_forno', n: 'Pasta al forno con {prot}, {verdura} e prosciutto', pasti: ['prep'], stag: 'inverno', diff: 2, base: 15,
+    slot: [
+      { id: 'pasta', f: ['pasta'], ok: ['pasta', 'pasta_int'], def: 'pasta', g: 70, r: 'carbo', sc: 'carbo' },
+      { id: 'prot', f: ['latticini'], ok: ['ricotta', 'fiocchi_latte'], def: 'ricotta', g: 80, r: 'proteine', sc: 'prot' },
+      { id: 'salume', f: ['pronta'], ok: ['cotto', 'tacchino_aff'], def: 'cotto', g: 50, r: 'proteine', sc: 'prot' },
+      { id: 'verdura', f: ['verdura'], def: 'spinaci_surg', g: 150, r: 'peso' },
+      { id: 'grana', f: ['formaggio'], def: 'grana', g: 10, r: 'peso' },
+      OLIO(5)
+    ],
+    passi: [
+      'Accendi il forno a 200 °C e metti a bollire l’acqua per {pasta}.',
+      '{verdura.prep}',
+      'Cuoci {verdura} in padella con l’olio: {verdura.padella}.',
+      '{verdura.note}',
+      'Cuoci {pasta} {pasta.lessare}, ma toglila due minuti prima.',
+      'Mescola {pasta} con {prot}, {verdura}, {salume} a pezzetti e un mestolo d’acqua di cottura.',
+      'Metti in una teglia, copri con {grana} e cuoci 15 minuti in forno.',
+      'Lascia intiepidire prima di dividerla.'
     ] }
 ];
 
-// Combinazioni semplici per colazione e spuntini: [ingrediente, grammi]
+// Combinazioni semplici per colazione e spuntini: [ingrediente, grammi, parte regolabile].
+// La parte regolabile (prot, carbo, grassi) si ridimensiona come nelle ricette; senza, la dose resta fissa.
+// L'app le propone dagli ingredienti segnati: una combinazione con un ingrediente "No" non esce mai.
 window.COMBO = [
-  { id: 'c_skyr_cornetto', tipo: 'colazione', n: 'Skyr e cornetto integrale', items: [['skyr', 150], ['cornetto_int', 44]] },
-  { id: 'c_greco_panino', tipo: 'colazione', n: 'Yogurt greco e panino dolce', items: [['greco0', 170], ['pan_gocciole', 40]] },
-  { id: 'c_skyr_avena', tipo: 'colazione', n: 'Skyr con avena e frutti di bosco', items: [['skyr', 150], ['avena', 30], ['frutti_bosco_surg', 80]] },
-  { id: 'c_latte_fette', tipo: 'colazione', n: 'Latte e fette biscottate', items: [['latte', 250], ['fette_bisc', 30]] },
-  { id: 'c_uova_pane', tipo: 'colazione', n: 'Uova strapazzate e pane integrale', items: [['uova', 110], ['pane_integrale', 50]] },
-  { id: 's_barretta', tipo: 'spuntino', n: 'Barretta proteica', items: [['barretta', 45]] },
-  { id: 's_skyr_mela', tipo: 'spuntino', n: 'Skyr e una mela', items: [['skyr', 150], ['mela', 180]] },
-  { id: 's_fiocchi_gallette', tipo: 'spuntino', n: 'Fiocchi di latte e gallette', items: [['fiocchi_latte', 100], ['gallette', 16]] },
-  { id: 's_banana_mandorle', tipo: 'spuntino', n: 'Banana e mandorle', items: [['banana', 120], ['mandorle', 15]] },
-  { id: 's_bresaola_gallette', tipo: 'spuntino', n: 'Bresaola e gallette', items: [['bresaola', 50], ['gallette', 16]] },
-  { id: 's_greco_kiwi', tipo: 'spuntino', n: 'Yogurt greco e kiwi', items: [['greco0', 170], ['kiwi', 80]] }
+  { id: 'c_skyr_cornetto', tipo: 'colazione', n: 'Skyr e cornetto integrale', items: [['skyr', 150, 'prot'], ['cornetto_int', 44, 'carbo']] },
+  { id: 'c_greco_panino', tipo: 'colazione', n: 'Yogurt greco e panino dolce', items: [['greco0', 170, 'prot'], ['pan_gocciole', 40, 'carbo']] },
+  { id: 'c_skyr_avena', tipo: 'colazione', n: 'Skyr con avena e frutti di bosco', items: [['skyr', 150, 'prot'], ['avena', 30, 'carbo'], ['frutti_bosco_surg', 80]] },
+  { id: 'c_latte_fette', tipo: 'colazione', n: 'Latte e fette biscottate', items: [['latte', 250], ['fette_bisc', 30, 'carbo']] },
+  { id: 'c_uova_pane', tipo: 'colazione', n: 'Uova strapazzate e pane integrale', items: [['uova', 110, 'prot'], ['pane_integrale', 50, 'carbo']] },
+  { id: 'c_toast_cotto', tipo: 'colazione', n: 'Toast con prosciutto cotto', items: [['pane_cassetta', 50, 'carbo'], ['cotto', 50, 'prot']] },
+  { id: 'c_greco_mandorle', tipo: 'colazione', n: 'Yogurt greco, avena e mandorle', items: [['greco0', 170, 'prot'], ['avena', 30, 'carbo'], ['mandorle', 10, 'grassi']] },
+  { id: 's_barretta', tipo: 'spuntino', n: 'Barretta proteica', items: [['barretta', 45, 'prot']] },
+  { id: 's_skyr_mela', tipo: 'spuntino', n: 'Skyr e una mela', items: [['skyr', 150, 'prot'], ['mela', 180]] },
+  { id: 's_fiocchi_gallette', tipo: 'spuntino', n: 'Fiocchi di latte e gallette', items: [['fiocchi_latte', 100, 'prot'], ['gallette', 16, 'carbo']] },
+  { id: 's_banana_mandorle', tipo: 'spuntino', n: 'Banana e mandorle', items: [['banana', 120], ['mandorle', 15, 'grassi']] },
+  { id: 's_bresaola_gallette', tipo: 'spuntino', n: 'Bresaola e gallette', items: [['bresaola', 50, 'prot'], ['gallette', 16, 'carbo']] },
+  { id: 's_greco_kiwi', tipo: 'spuntino', n: 'Yogurt greco e kiwi', items: [['greco0', 170, 'prot'], ['kiwi', 80]] },
+  { id: 's_tonno_gallette', tipo: 'spuntino', n: 'Tonno e gallette', items: [['tonno', 80, 'prot'], ['gallette', 16, 'carbo']] },
+  { id: 's_skyr', tipo: 'spuntino', n: 'Skyr', items: [['skyr', 150, 'prot']] }
 ];

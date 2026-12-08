@@ -138,6 +138,8 @@ window.INGREDIENTI = [
     cot: { padella: [6, '3 minuti per lato'], piastra: [6, '3 minuti per lato'] } },
   { id: 'manzo_macinato', n: 'Macinato di manzo magro', a: 'il macinato', f: 'carne', s: 'fresco', k: 137, p: 20, g: 6, c: 0, d: 2, conf: 400, cong: true,
     cot: { padella: [10, '10 minuti, sgranandolo con un cucchiaio'] } },
+  { id: 'tacchino_macinato', n: 'Macinato di tacchino o pollo', a: 'il macinato', f: 'carne', s: 'fresco', k: 112, p: 21, g: 3, c: 0, d: 2, conf: 400, cong: true,
+    cot: { padella: [10, '10 minuti, sgranandolo con un cucchiaio'] } },
   { id: 'burger', n: 'Hamburger di manzo', a: 'gli hamburger', f: 'carne', s: 'fresco', k: 230, p: 17, g: 18, c: 0, d: 4, max: 200, pz: 100, conf: 200, cong: true,
     cot: { piastra: [8, '4 minuti per lato'], padella: [8, '4 minuti per lato, senza olio'] } },
   { id: 'lonza', n: 'Lonza di maiale a fette', a: 'la lonza', f: 'carne', s: 'fresco', k: 146, p: 21.3, g: 6.2, c: 0, d: 3, conf: 400, cong: true,
